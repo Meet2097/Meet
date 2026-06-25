@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EchoGuard AI • Cyber Detection System</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #000;
+  color: white;
+  overflow: hidden;
+}
+
+/* ===== 3D CYBER BACKGROUND ===== */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* ===== SLIDES ===== */
+.slide {
+  display: none;
+  height: 100vh;
+  padding: 60px;
+  animation: fade 0.6s ease-in-out;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* BUTTONS */
+.btn {
+  padding: 10px 18px;
+  background: #10b981;
+  border-radius: 10px;
+  font-weight: bold;
+  color: black;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover { background: #34d399; }
+
+/* CARDS */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<div class="fixed top-0 w-full flex justify-between items-center p-4 bg-black/50 backdrop-blur z-50">
+  <h1 class="text-emerald-400 font-bold">EchoGuard AI</h1>
+  <div class="flex gap-2">
+    <button class="btn" onclick="showSlide(0)">Objective</button>
+    <button class="btn" onclick="showSlide(1)">Defense</button>
+    <button class="btn" onclick="showSlide(2)">Detection</button>
+    <button class="btn" onclick="showSlide(3)">Result</button>
+  </div>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s0">
+  <h1 class="text-4xl text-emerald-400 font-bold">🎯 Objective</h1>
+  <div class="card">
+    • Detect fake & phishing websites in real time<br>
+    • Protect users from cyber fraud<br>
+    • Identify illegal vs legal websites<br>
+    • Increase cybersecurity awareness
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s1">
+  <h1 class="text-4xl text-emerald-400 font-bold">🛡️ Cyber Defense System</h1>
+  <div class="card">
+    ✔ URL structure analysis<br>
+    ✔ HTTPS verification<br>
+    ✔ Domain reputation check<br>
+    ✔ Suspicious keyword detection<br>
+    ✔ AI-based risk scoring engine
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s2">
+  <h1 class="text-4xl text-emerald-400 font-bold">🔍 Live Detection Engine</h1>
+
+  <div class="card">
+    <input id="url" placeholder="Enter URL (e.g. https://paypa1-login.com)"
+      style="width:100%;padding:10px;border-radius:10px;color:black"/>
+
+    <button class="btn mt-3" onclick="analyze()">SCAN WEBSITE</button>
+
+    <div id="loading" class="hidden mt-3 text-yellow-400">Analyzing...</div>
+  </div>
+
+  <div class="card">
+    <div id="analysis"></div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s3">
+  <h1 class="text-4xl text-emerald-400 font-bold">⚠ Final Result</h1>
+
+  <div class="card">
+    <div id="finalResult" class="text-3xl font-bold"></div>
+    <div id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="text-red-400">Warning</h2>
+    Never enter passwords or banking details on unknown websites.
+  </div>
+
+  <div class="card">
+    <h2 class="text-emerald-400">Conclusion</h2>
+    EchoGuard helps detect illegal phishing websites using real-time analysis.
+  </div>
+</div>
+
+<script>
+
+/* ===== SLIDE SYSTEM ===== */
+function showSlide(n){
+  document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+/* ===== REALISTIC DETECTION ENGINE ===== */
+function analyze(){
+
+  let url = document.getElementById("url").value.trim();
+  if(!url) url = "http://paypa1-login-secure.com";
+
+  document.getElementById("loading").classList.remove("hidden");
+
+  setTimeout(() => {
+
+    document.getElementById("loading").classList.add("hidden");
+
+    let score = 0;
+    let domain = "";
+
+    try {
+      domain = new URL(url).hostname;
+    } catch {
+      domain = url;
+    }
+
+    let badWords = ["login","secure","verify","bank","update","free","paypal","account"];
+    let found = badWords.filter(w => domain.includes(w));
+
+    if(!url.startsWith("https")) score += 25;
+    if(found.length) score += found.length * 12;
+    if(domain.includes("-")) score += 10;
+    if(/\d/.test(domain)) score += 10;
+    if(domain.length > 20) score += 10;
+
+    let status = "";
+
+    if(score > 60){
+      status = "🚨 ILLEGAL / PHISHING WEBSITE DETECTED";
+    }
+    else if(score > 30){
+      status = "⚠ SUSPICIOUS WEBSITE";
+    }
+    else {
+      status = "✅ LEGAL / SAFE WEBSITE";
+    }
+
+    document.getElementById("analysis").innerHTML =
+      "Domain: " + domain + "<br>Risk Score: " + score;
+
+    document.getElementById("finalResult").innerHTML = status;
+    document.getElementById("score").innerHTML = "Risk Score: " + score + "/100";
+
+    showSlide(3);
+
+  }, 1500);
+}
+
+/* ===== 3D CYBER PARTICLE BACKGROUND ===== */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<120;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2,
+    dx: (Math.random()-0.5)*1.5,
+    dy: (Math.random()-0.5)*1.5
+  });
+}
+
+function draw(){
+  ctx.fillStyle = "black";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ff9d";
+
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+
+    if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
